@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-border-soft: #eae4dc;
+  --color-ink: #1e2421;
+  --color-ink-muted: #59615c;
+  --color-accent: #8c2d2d;
+  --color-accent-hover: #732323;
+  --color-botanical: #2d5a4c;
+  --color-botanical-soft: #eaf2ef;
+  --color-tint: #f4ece6;
+
+  --font-serif-bn: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
+  --font-sans-bn: var(--font-hind-siliguri), "Hind Siliguri", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #faf8f5;
+    color: #1e2421;
+  }
+
+  body {
+    background-color: #faf8f5;
+    color: #1e2421;
+    font-family: var(--font-sans-bn);
+    font-size: 16px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif-bn);
+    color: #1e2421;
+    line-height: 1.38;
+  }
+}
+
+/* সূক্ষ্ম কাগজের আবহ ও বাঙালি আল্পনা বর্ডার প্যাটার্ন */
+.editorial-paper-bg {
+  background-color: #faf8f5;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(140, 45, 45, 0.035) 0%, transparent 45%),
+    radial-gradient(circle at 88% 82%, rgba(45, 90, 76, 0.04) 0%, transparent 48%),
+    radial-gradient(rgba(140, 45, 45, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+}
+
+.prose-bn p {
+  line-height: 1.9;
+  margin-bottom: 1.35em;
+}
+
+.poetry-bn p {
+  line-height: 2.1;
+  margin-bottom: 1.6em;
+  white-space: pre-line;
+}
+
+/* প্রিন্টের সময় (নিবন্ধন কার্ড / সদস্যপদ সারাংশ) পরিচ্ছন্ন ডকুমেন্ট লেআউট */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1.5px solid #8c2d2d !important;
+    break-inside: avoid;
+    margin: 0 !important;
+  }
+}
