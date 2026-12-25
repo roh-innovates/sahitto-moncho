@@ -3,9 +3,16 @@ import type { EventItem } from "@/data/events";
 import type { WritingItem } from "@/data/writings";
 
 export function getSiteUrl(): string {
-  const raw =
-    process.env.NEXT_PUBLIC_SITE_URL || "https://sahittomoncho-shibganj.vercel.app";
-  return raw.replace(/\/+$/, "");
+  const fromEnv =
+    process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL.trim()}`
+      : "") ||
+    (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL.trim()}` : "");
+
+  const raw = fromEnv || "https://sahitto-moncho.vercel.app";
+  const normalized = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  return normalized.replace(/\/+$/, "");
 }
 
 export function buildPageOgImageUrl(params: {
