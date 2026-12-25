@@ -33,13 +33,13 @@ export function PersonAvatar({
   if (photo && !failed) {
     return (
       <div
-        className={`${dims} rounded-full overflow-hidden border border-border-soft bg-tint shrink-0`}
+        className={`${dims} rounded-full overflow-hidden border border-border-soft ring-2 ring-surface shadow-xs bg-tint shrink-0`}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={photo}
           alt={name}
-          className="h-full w-full object-cover"
+          className="h-full w-full object-cover object-top"
           loading="lazy"
           onError={() => setFailed(true)}
         />

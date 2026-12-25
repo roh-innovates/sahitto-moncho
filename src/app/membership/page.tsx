@@ -2,11 +2,34 @@ import type { Metadata } from "next";
 import { BookOpen, CheckCircle2, HeartHandshake, Sparkles } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { MembershipForm } from "@/components/MembershipForm";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const membershipOgImage = buildPageOgImageUrl({
+  badge: "উন্মুক্ত সদস্যপদ",
+  title: "সাহিত্য মঞ্চের সদস্য হোন — অনলাইন আবেদন",
+  meta: "কবিতা · আবৃত্তি · সংগীত · আঞ্চলিক ভাষা ও সংস্কৃতি চর্চা",
+  subtitle:
+    "বাংলা সাহিত্য ও সংস্কৃতিপ্রেমী যে কেউ অনলাইন ফরমের মাধ্যমে সাহিত্য মঞ্চের সদস্য হতে পারবেন।",
+  image: "/assets/generated/lit-ancholik.webp",
+  tone: "botanical",
+});
 
 export const metadata: Metadata = {
   title: "সদস্যপদ — সদস্য হোন",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের উন্মুক্ত সদস্যপদ পোর্টাল। বাংলা সাহিত্য ও সংস্কৃতিপ্রেমী যে কেউ অনলাইনে আবেদন করতে পারবেন।",
+  alternates: { canonical: "/membership" },
+  openGraph: {
+    url: "/membership",
+    title: "সদস্য হোন | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "বাংলা সাহিত্য ও সংস্কৃতিপ্রেমী যে কেউ অনলাইন ফরমের মাধ্যমে সাহিত্য মঞ্চের সদস্য হতে পারবেন।",
+    images: [{ url: membershipOgImage, width: 1200, height: 630, alt: "সদস্যপদ — সাহিত্য মঞ্চ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [membershipOgImage],
+  },
 };
 
 const BENEFITS = [

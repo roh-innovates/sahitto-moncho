@@ -14,11 +14,34 @@ import { advisoryBoard, executiveCommittee } from "@/data/committee";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const aboutOgImage = buildPageOgImageUrl({
+  badge: "সংগঠন পরিচিতি",
+  title: "আমাদের সম্পর্কে — সাহিত্য মঞ্চ, শিবগঞ্জ",
+  meta: "উপদেষ্টামণ্ডলী · কার্যকরী কমিটি · মূল কর্মধারা",
+  subtitle:
+    "শিবগঞ্জ, চাঁপাইনবাবগঞ্জে বাংলা সাহিত্য, সংস্কৃতি ও আঞ্চলিক ঐতিহ্য চর্চার নাগরিক প্রাঙ্গণ।",
+  image: "/assets/events/3rd-anniversary.webp",
+  tone: "accent",
+});
 
 export const metadata: Metadata = {
   title: "আমাদের সম্পর্কে",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের পরিচিতি, লক্ষ্য, মূল কার্যক্রম, উপদেষ্টামণ্ডলী ও কার্যকরী কমিটি।",
+  alternates: { canonical: "/about" },
+  openGraph: {
+    url: "/about",
+    title: "আমাদের সম্পর্কে | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের পরিচিতি, লক্ষ্য, মূল কার্যক্রম, উপদেষ্টামণ্ডলী ও কার্যকরী কমিটি।",
+    images: [{ url: aboutOgImage, width: 1200, height: 630, alt: "আমাদের সম্পর্কে — সাহিত্য মঞ্চ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [aboutOgImage],
+  },
 };
 
 const corePillars = [

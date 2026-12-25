@@ -11,6 +11,8 @@ import {
   UserCheck,
 } from "lucide-react";
 import { events } from "@/data/events";
+import { siteConfig } from "@/data/siteConfig";
+import { getEventJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return events.map((ev) => ({ slug: ev.slug }));
@@ -26,7 +28,23 @@ export async function generateMetadata({
   if (!ev) return { title: "অনুষ্ঠান পাওয়া যায়নি" };
   return {
     title: ev.title,
-    description: ev.summary,
+    description: `${ev.dateBn} (${ev.venue}) — ${ev.summary}`,
+    alternates: {
+      canonical: `/events/${ev.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      locale: "bn_BD",
+      url: `/events/${ev.slug}`,
+      siteName: siteConfig.fullName,
+      title: ev.title,
+      description: `${ev.dateBn} · ${ev.venue} — ${ev.summary}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: ev.title,
+      description: `${ev.dateBn} · ${ev.venue} — ${ev.summary}`,
+    },
   };
 }
 
@@ -42,8 +60,14 @@ export default async function EventDetailPage({
     notFound();
   }
 
+  const jsonLd = getEventJsonLd(ev);
+
   return (
     <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       <Link
         href="/events"
         className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-accent mb-6 transition-colors"

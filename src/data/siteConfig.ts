@@ -19,9 +19,11 @@ export const siteConfig = {
     officeHours: "শুক্রবার ও শনিবার — বিকেল ৪:০০টা থেকে সন্ধ্যা ৭:০০টা",
     facebookUrl: "https://www.facebook.com/profile.php?id=61556522788726",
     facebookHandle: "সাহিত্য মঞ্চ, শিবগঞ্জ",
-    // শিবগঞ্জ, চাঁপাইনবাবগঞ্জ গুগল ম্যাপ এম্বেড
+    // শিবগঞ্জ, চাঁপাইনবাবগঞ্জ মানচিত্র এম্বেড (OpenStreetMap — ২৪.৬৮৪৫° উত্তর, ৮৮.১৬১৪° পূর্ব)
     mapEmbedUrl:
-      "https://www.google.com/maps?q=Shibganj,+Chapainawabganj,+Bangladesh&output=embed",
+      "https://www.openstreetmap.org/export/embed.html?bbox=88.1150%2C24.6450%2C88.2100%2C24.7250&layer=mapnik&marker=24.6845%2C88.1614",
+    googleMapsUrl:
+      "https://www.google.com/maps/search/?api=1&query=Shibganj,+Chapainawabganj,+Bangladesh",
   },
 
   notableVenues: [

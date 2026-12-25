@@ -135,6 +135,26 @@ export function formatBanglaDateTime(date: Date = new Date()): string {
   return `${day} ${month} ${year}, ${period} ${toBengaliNumber(hours12)}:${minutes}`;
 }
 
+/**
+ * ISO তারিখ (YYYY-MM-DD) সম্পূর্ণ বাংলায় রূপান্তর (যেমন: ১০ মার্চ ২০০১)।
+ */
+export function formatBanglaIsoDate(isoDate: string): string {
+  const parts = isoDate.split("-");
+  if (parts.length !== 3) return toBengaliNumber(isoDate);
+  const year = Number(parts[0]);
+  const monthIdx = Number(parts[1]) - 1;
+  const day = Number(parts[2]);
+  if (
+    Number.isNaN(year) ||
+    Number.isNaN(day) ||
+    monthIdx < 0 ||
+    monthIdx >= GREGORIAN_MONTHS_BN.length
+  ) {
+    return toBengaliNumber(isoDate);
+  }
+  return `${toBengaliNumber(day)} ${GREGORIAN_MONTHS_BN[monthIdx]} ${toBengaliNumber(year)}`;
+}
+
 export function generateBengaliCode(prefix: string): string {
   const now = new Date();
   const year = toBengaliNumber(now.getFullYear());

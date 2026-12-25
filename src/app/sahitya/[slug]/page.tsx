@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { writings } from "@/data/writings";
+import { siteConfig } from "@/data/siteConfig";
+import { getArticleJsonLd } from "@/lib/seo";
 import { ArticleReader } from "@/components/ArticleReader";
 
 export function generateStaticParams() {
@@ -17,7 +19,26 @@ export async function generateMetadata({
   if (!article) return { title: "লেখা পাওয়া যায়নি" };
   return {
     title: article.title,
-    description: article.excerpt,
+    description: `${article.excerpt} — লেখক: ${article.author}।`,
+    alternates: {
+      canonical: `/sahitya/${article.slug}`,
+    },
+    openGraph: {
+      type: "article",
+      locale: "bn_BD",
+      url: `/sahitya/${article.slug}`,
+      siteName: siteConfig.fullName,
+      title: `${article.title} — ${article.author}`,
+      description: article.excerpt,
+      section: article.category,
+      authors: [article.author],
+      tags: [article.category, "সাহিত্য পাতা", siteConfig.name],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${article.title} — ${article.author}`,
+      description: article.excerpt,
+    },
   };
 }
 
@@ -34,6 +55,15 @@ export default async function SahityaDetailPage({
   }
 
   const related = writings.filter((w) => w.slug !== article.slug).slice(0, 2);
+  const jsonLd = getArticleJsonLd(article);
 
-  return <ArticleReader article={article} related={related} />;
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <ArticleReader article={article} related={related} />
+    </>
+  );
 }

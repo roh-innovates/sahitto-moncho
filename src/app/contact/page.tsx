@@ -13,11 +13,34 @@ import { notices } from "@/data/notices";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ContactForm } from "@/components/ContactForm";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const contactOgImage = buildPageOgImageUrl({
+  badge: "দপ্তর ও বিজ্ঞপ্তি বোর্ড",
+  title: "যোগাযোগ ও সর্বশেষ বিজ্ঞপ্তি — সাহিত্য মঞ্চ",
+  meta: "শিবগঞ্জ, চাঁপাইনবাবগঞ্জ · অফিসিয়াল ফেসবুক পেজ · বার্তা ফরম",
+  subtitle:
+    "প্রতিযোগিতা, মাসিক সাহিত্য আড্ডা ও সদস্যপদ সংক্রান্ত বিজ্ঞপ্তি দেখুন এবং আমাদের সাথে যোগাযোগ করুন।",
+  image: "/assets/events/regional-language.webp",
+  tone: "accent",
+});
 
 export const metadata: Metadata = {
   title: "যোগাযোগ ও বিজ্ঞপ্তি বোর্ড",
   description:
-    "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের বিজ্ঞপ্তি বোর্ড, যোগাযোগের ঠিকানা, অফিসিয়াল ফেসবুক পেজ ও গুগল ম্যাপ অবস্থান।",
+    "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের বিজ্ঞপ্তি বোর্ড, যোগাযোগের ঠিকানা, অফিসিয়াল ফেসবুক পেজ ও মানচিত্র অবস্থান।",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    url: "/contact",
+    title: "যোগাযোগ ও বিজ্ঞপ্তি বোর্ড | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "বিজ্ঞপ্তি বোর্ড, যোগাযোগের ঠিকানা, অফিসিয়াল ফেসবুক পেজ ও মানচিত্র অবস্থান।",
+    images: [{ url: contactOgImage, width: 1200, height: 630, alt: "যোগাযোগ ও বিজ্ঞপ্তি বোর্ড" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [contactOgImage],
+  },
 };
 
 export default function ContactPage() {
@@ -177,7 +200,7 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* গুগল ম্যাপ (শিবগঞ্জ, চাঁপাইনবাবগঞ্জ) */}
+        {/* মানচিত্র (শিবগঞ্জ, চাঁপাইনবাবগঞ্জ) */}
         <div className="mt-10 bg-surface rounded-2xl border border-border-soft p-3">
           <div className="aspect-[16/7] min-h-[280px] w-full rounded-xl overflow-hidden bg-tint">
             <iframe
@@ -190,9 +213,18 @@ export default function ContactPage() {
               className="border-0 w-full h-full"
             />
           </div>
-          <p className="text-xs text-ink-muted pt-2.5 px-2">
-            অবস্থান: {siteConfig.fullLocation}
-          </p>
+          <div className="pt-2.5 px-2 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted">
+            <p>অবস্থান: {siteConfig.fullLocation}</p>
+            <a
+              href={siteConfig.contact.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-accent hover:text-accent-hover transition-colors"
+            >
+              <span>গুগল ম্যাপে বড় করে দেখুন</span>
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </section>
     </div>

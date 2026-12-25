@@ -11,6 +11,7 @@ import {
   UserPlus,
 } from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
+import { formatBanglaIsoDate } from "@/lib/bengali";
 import { submitOrganizationForm } from "@/lib/submitForm";
 
 const INTEREST_OPTIONS = [
@@ -153,7 +154,7 @@ export function MembershipForm() {
       `আবেদন কোড: ${confirmation.referenceCode}`,
       `পূর্ণ নাম: ${confirmation.data.fullName}`,
       `পিতা/মাতা: ${confirmation.data.guardianName}`,
-      `জন্ম তারিখ: ${confirmation.data.dob}`,
+      `জন্ম তারিখ: ${formatBanglaIsoDate(confirmation.data.dob)}`,
       `মোবাইল: ${confirmation.data.phone}`,
       confirmation.data.email ? `ইমেইল: ${confirmation.data.email}` : "",
       `ঠিকানা: ${confirmation.data.address}`,
@@ -240,7 +241,9 @@ export function MembershipForm() {
               </div>
               <div className="border-b border-border-soft/70 pb-2">
                 <dt className="text-xs text-ink-muted">জন্ম তারিখ</dt>
-                <dd className="font-medium text-ink">{confirmation.data.dob}</dd>
+                <dd className="font-medium text-ink">
+                  {formatBanglaIsoDate(confirmation.data.dob)}
+                </dd>
               </div>
               <div className="border-b border-border-soft/70 pb-2">
                 <dt className="text-xs text-ink-muted">মোবাইল নম্বর</dt>

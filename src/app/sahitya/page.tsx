@@ -1,10 +1,33 @@
 import type { Metadata } from "next";
 import { SahityaExplorer } from "@/components/SahityaExplorer";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const sahityaOgImage = buildPageOgImageUrl({
+  badge: "অনলাইন সাহিত্য পত্রিকা",
+  title: "সাহিত্য পাতা — কবিতা, গল্প, প্রবন্ধ ও আঞ্চলিক সাহিত্য",
+  meta: "কবিতা · ছোটগল্প · প্রবন্ধ · আঞ্চলিক ভাষা ও গম্ভীরা · বই আলোচনা",
+  subtitle:
+    "সাহিত্য মঞ্চ, শিবগঞ্জের অনলাইন সাহিত্য পাতায় নির্বাচিত লেখা পড়ুন অথবা নিজের মৌলিক লেখা পাঠান।",
+  image: "/assets/generated/lit-kobita.webp",
+  tone: "accent",
+});
 
 export const metadata: Metadata = {
   title: "সাহিত্য পাতা",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জের অনলাইন সাহিত্য পত্রিকা — কবিতা, ছোটগল্প, প্রবন্ধ, বই আলোচনা ও চাঁপাইনবাবগঞ্জের আঞ্চলিক ভাষা ও গম্ভীরা ঐতিহ্য।",
+  alternates: { canonical: "/sahitya" },
+  openGraph: {
+    url: "/sahitya",
+    title: "সাহিত্য পাতা | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "কবিতা, ছোটগল্প, প্রবন্ধ, বই আলোচনা ও চাঁপাইনবাবগঞ্জের আঞ্চলিক ভাষা ও গম্ভীরা ঐতিহ্য।",
+    images: [{ url: sahityaOgImage, width: 1200, height: 630, alt: "সাহিত্য পাতা" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [sahityaOgImage],
+  },
 };
 
 export default function SahityaPage() {

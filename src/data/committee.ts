@@ -20,7 +20,7 @@ export const executiveCommittee: CommitteeMember[] = [
     role: "সভাপতি",
     designationDetail: "সভাপতি, সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জ",
     group: "executive",
-    photo: undefined,
+    photo: "/assets/committee/shah-nawaz-gama.webp",
     bio: "শিবগঞ্জে সাহিত্য ও সংস্কৃতি চর্চার অন্যতম সংগঠক। প্রতিষ্ঠালগ্ন থেকে সাহিত্য মঞ্চের সার্বিক নেতৃত্ব ও সাংস্কৃতিক উৎসব আয়োজনে অগ্রণী ভূমিকা পালন করছেন।",
   },
   {
@@ -29,7 +29,7 @@ export const executiveCommittee: CommitteeMember[] = [
     role: "সহসভাপতি",
     designationDetail: "সহসভাপতি, সাহিত্য মঞ্চ, শিবগঞ্জ",
     group: "executive",
-    photo: undefined,
+    photo: "/assets/committee/saidur-rahman-dula.webp",
     bio: "চাঁপাইনবাবগঞ্জের পরিচিত ছড়াকার ও সাংস্কৃতিক ব্যক্তিত্ব। শিশু-কিশোর সাহিত্যচর্চা, ছড়া ও সাংগঠনিক কর্মকাণ্ডে সক্রিয় অবদান রাখছেন।",
   },
   {
@@ -38,7 +38,7 @@ export const executiveCommittee: CommitteeMember[] = [
     role: "সাধারণ সম্পাদক",
     designationDetail: "প্রাবন্ধিক ও কলাম লেখক",
     group: "executive",
-    photo: undefined,
+    photo: "/assets/committee/abdullah-sahed.webp",
     bio: "প্রাবন্ধিক, কলাম লেখক ও সাংস্কৃতিক সংগঠক। আঞ্চলিক ভাষা সংরক্ষণ, সাহিত্য প্রতিযোগিতা ও নিয়মিত পাঠচক্র সমন্বয়ে গুরুত্বপূর্ণ দায়িত্ব পালন করছেন।",
   },
 ];
@@ -50,7 +50,7 @@ export const advisoryBoard: CommitteeMember[] = [
     role: "উপদেষ্টা",
     designationDetail: "উপদেষ্টামণ্ডলী, সাহিত্য মঞ্চ",
     group: "advisor",
-    photo: undefined,
+    photo: "/assets/committee/advisors/dr-torit-kumar-saha.webp",
     bio: "চিকিৎসক ও সংস্কৃতি অনুরাগী। শিবগঞ্জের সুস্থ সাহিত্য-সংস্কৃতি ও মানবিক মূল্যবোধ বিকাশে সাহিত্য মঞ্চকে দিকনির্দেশনা দিয়ে আসছেন।",
   },
   {

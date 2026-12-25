@@ -2,11 +2,34 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { WritingSubmissionForm } from "@/components/WritingSubmissionForm";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const submitOgImage = buildPageOgImageUrl({
+  badge: "লেখা আহ্বান · সাহিত্য পাতা",
+  title: "সাহিত্য পাতায় আপনার মৌলিক লেখা পাঠান",
+  meta: "ইউনিকোড / অভ্র বাংলা অথবা .docx / .pdf পাণ্ডুলিপি",
+  subtitle:
+    "কবিতা, ছোটগল্প, প্রবন্ধ, বই আলোচনা ও চাঁপাইনবাবগঞ্জের আঞ্চলিক ভাষার লেখা অনলাইনে জমা দিন।",
+  image: "/assets/generated/upcoming-monthly-adda.webp",
+  tone: "botanical",
+});
 
 export const metadata: Metadata = {
   title: "লেখা পাঠান — সাহিত্য পাতা",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জের অনলাইন সাহিত্য পাতায় প্রকাশের জন্য ইউনিকোড/অভ্র বাংলায় কবিতা, ছোটগল্প, প্রবন্ধ ও আঞ্চলিক ভাষার লেখা জমা দিন।",
+  alternates: { canonical: "/sahitya/submit" },
+  openGraph: {
+    url: "/sahitya/submit",
+    title: "লেখা পাঠান — সাহিত্য পাতা | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "ইউনিকোড/অভ্র বাংলায় কবিতা, ছোটগল্প, প্রবন্ধ ও আঞ্চলিক ভাষার লেখা অনলাইনে জমা দিন।",
+    images: [{ url: submitOgImage, width: 1200, height: 630, alt: "লেখা পাঠান — সাহিত্য পাতা" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [submitOgImage],
+  },
 };
 
 const GUIDELINES = [

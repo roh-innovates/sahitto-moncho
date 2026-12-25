@@ -1,10 +1,33 @@
 import type { Metadata } from "next";
 import { GalleryView } from "@/components/GalleryView";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const galleryOgImage = buildPageOgImageUrl({
+  badge: "স্মৃতির সংগ্রহশালা",
+  title: "গ্যালারি — স্থিরচিত্র ও দৃশ্য-শ্রাব্য সম্ভার",
+  meta: "প্রতিষ্ঠাবার্ষিকী · সংবর্ধনা · সাহিত্য আড্ডা ও সাংস্কৃতিক সন্ধ্যা",
+  subtitle:
+    "সাহিত্য মঞ্চ, শিবগঞ্জের বিভিন্ন সাংস্কৃতিক অনুষ্ঠান, মোড়ক উন্মোচন ও সাহিত্য আড্ডার আলোকচিত্র।",
+  image: "/assets/generated/cultural-instruments.webp",
+  tone: "accent",
+});
 
 export const metadata: Metadata = {
   title: "গ্যালারি — স্থিরচিত্র ও দৃশ্য-শ্রাব্য সম্ভার",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জ, চাঁপাইনবাবগঞ্জের প্রতিষ্ঠাবার্ষিকী, সংবর্ধনা, সাহিত্য আড্ডা ও সাংস্কৃতিক আয়োজনের স্থিরচিত্র ও দৃশ্য-শ্রাব্য সংগ্রহশালা।",
+  alternates: { canonical: "/gallery" },
+  openGraph: {
+    url: "/gallery",
+    title: "গ্যালারি — স্থিরচিত্র ও দৃশ্য-শ্রাব্য সম্ভার | সাহিত্য মঞ্চ",
+    description:
+      "প্রতিষ্ঠাবার্ষিকী, সংবর্ধনা, সাহিত্য আড্ডা ও সাংস্কৃতিক আয়োজনের আলোকচিত্র ও ভিডিও সংগ্রহ।",
+    images: [{ url: galleryOgImage, width: 1200, height: 630, alt: "গ্যালারি — সাহিত্য মঞ্চ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [galleryOgImage],
+  },
 };
 
 export default function GalleryPage() {

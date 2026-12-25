@@ -4,11 +4,34 @@ import { EventsExplorer } from "@/components/EventsExplorer";
 import { CompetitionRegistrationForm } from "@/components/CompetitionRegistrationForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const eventsOgImage = buildPageOgImageUrl({
+  badge: "কর্মসূচি ও নিবন্ধন কেন্দ্র",
+  title: "অনুষ্ঠান ও সাহিত্য-সাংস্কৃতিক প্রতিযোগিতা",
+  meta: "আসন্ন আয়োজন · অনলাইন নিবন্ধন · প্রতিষ্ঠাবার্ষিকী আর্কাইভ",
+  subtitle:
+    "আসন্ন সাহিত্য ও আবৃত্তি প্রতিযোগিতায় অনলাইনে নিবন্ধন করুন এবং তাৎক্ষণিক নিবন্ধন কার্ড সংগ্রহ করুন।",
+  image: "/assets/generated/upcoming-poetry-contest.webp",
+  tone: "botanical",
+});
 
 export const metadata: Metadata = {
   title: "অনুষ্ঠান ও প্রতিযোগিতা",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জের আসন্ন অনুষ্ঠান, সাহিত্য-সাংস্কৃতিক প্রতিযোগিতা, প্রতিষ্ঠাবার্ষিকী আর্কাইভ ও অনলাইন নিবন্ধন ফরম।",
+  alternates: { canonical: "/events" },
+  openGraph: {
+    url: "/events",
+    title: "অনুষ্ঠান ও প্রতিযোগিতা | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "আসন্ন অনুষ্ঠান, সাহিত্য-সাংস্কৃতিক প্রতিযোগিতা ও অনলাইন নিবন্ধন ফরম।",
+    images: [{ url: eventsOgImage, width: 1200, height: 630, alt: "অনুষ্ঠান ও প্রতিযোগিতা" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [eventsOgImage],
+  },
 };
 
 export default function EventsPage() {

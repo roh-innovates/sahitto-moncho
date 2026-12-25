@@ -5,11 +5,34 @@ import { pressArticles } from "@/data/press";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { buildPageOgImageUrl } from "@/lib/seo";
+
+const pressOgImage = buildPageOgImageUrl({
+  badge: "স্বীকৃতি ও গণমাধ্যম",
+  title: "গুণীজন সংবর্ধনা ও সংবাদপত্রে সাহিত্য মঞ্চ",
+  meta: "দৈনিক গৌড় বাংলা · দৈনিক সোনার দেশ · দৈনিক জনতার খবর",
+  subtitle:
+    "বার্ষিক গুণীজন, নারী উদ্যোক্তা ও কৃতী শিক্ষার্থী সংবর্ধনা এবং সংবাদমাধ্যমে প্রকাশিত প্রতিবেদনসমূহ।",
+  image: "/assets/events/2nd-anniversary.webp",
+  tone: "accent",
+});
 
 export const metadata: Metadata = {
   title: "সম্মাননা ও সংবাদ",
   description:
     "সাহিত্য মঞ্চ, শিবগঞ্জের গুণীজন ও মেধাবী সংবর্ধনা আর্কাইভ এবং দৈনিক গৌড় বাংলা, দৈনিক সোনার দেশ ও দৈনিক জনতার খবরে প্রকাশিত সংবাদ প্রতিবেদনসমূহ।",
+  alternates: { canonical: "/press" },
+  openGraph: {
+    url: "/press",
+    title: "সম্মাননা ও সংবাদ | সাহিত্য মঞ্চ, শিবগঞ্জ",
+    description:
+      "গুণীজন ও মেধাবী সংবর্ধনা আর্কাইভ এবং সংবাদপত্রে প্রকাশিত প্রতিবেদনসমূহ।",
+    images: [{ url: pressOgImage, width: 1200, height: 630, alt: "সম্মাননা ও সংবাদ" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: [pressOgImage],
+  },
 };
 
 export default function PressPage() {
