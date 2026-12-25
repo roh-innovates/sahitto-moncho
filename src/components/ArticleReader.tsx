@@ -2,16 +2,10 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import {
-  ArrowLeft,
-  Calendar,
-  Check,
-  Clock,
-  Copy,
-  Share2,
-} from "lucide-react";
+import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import type { WritingItem } from "@/data/writings";
 import { AlponaDivider } from "./AlponaDivider";
+import { ShareActions } from "./ShareActions";
 import { toBengaliNumber } from "@/lib/bengali";
 
 const FONT_STEPS = [16, 18, 20, 22] as const;
@@ -24,26 +18,7 @@ export function ArticleReader({
   related: WritingItem[];
 }) {
   const [fontIdx, setFontIdx] = useState(1); // ডিফল্ট ১৮px
-  const [copied, setCopied] = useState(false);
-
   const fontSize = FONT_STEPS[fontIdx];
-
-  const handleCopyLink = async () => {
-    try {
-      await navigator.clipboard.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2500);
-    } catch {
-      // ক্লিপবোর্ড অনুপলব্ধ
-    }
-  };
-
-  const handleFacebookShare = () => {
-    const shareUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-      window.location.href
-    )}`;
-    window.open(shareUrl, "_blank", "noopener,noreferrer,width=640,height=480");
-  };
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
@@ -152,38 +127,15 @@ export function ArticleReader({
         <AlponaDivider className="my-8" />
 
         {/* শেয়ার বার */}
-        <div className="flex flex-wrap items-center justify-between gap-4 bg-surface rounded-2xl border border-border-soft p-4 sm:p-5">
-          <p className="text-sm font-medium text-ink">
-            লেখাটি ভালো লাগলে অন্যদের সঙ্গে শেয়ার করুন:
-          </p>
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={handleFacebookShare}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-accent hover:bg-accent-hover text-white px-4 py-2 rounded-lg transition-colors cursor-pointer"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              <span>ফেসবুকে শেয়ার</span>
-            </button>
-            <button
-              type="button"
-              onClick={handleCopyLink}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold bg-canvas hover:bg-tint text-ink border border-border-soft px-4 py-2 rounded-lg transition-colors cursor-pointer"
-            >
-              {copied ? (
-                <>
-                  <Check className="h-3.5 w-3.5 text-botanical" />
-                  <span>লিংক কপি হয়েছে</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="h-3.5 w-3.5 text-ink-muted" />
-                  <span>লিংক কপি করুন</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
+        <ShareActions
+          variant="bar"
+          path={`/sahitya/${article.slug}`}
+          title={article.title}
+          subtitle={`লেখক: ${article.author}`}
+          ogImagePath={`/sahitya/${article.slug}/opengraph-image`}
+          downloadName={`${article.slug}-card.png`}
+          heading="লেখাটি ভালো লাগলে অন্যদের সঙ্গে শেয়ার করুন:"
+        />
       </article>
 
       {/* সম্পর্কিত লেখা */}

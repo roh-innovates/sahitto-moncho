@@ -23,6 +23,7 @@ import { galleryPhotos } from "@/data/gallery";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { ShareActions } from "@/components/ShareActions";
 
 export default function HomePage() {
   const pinnedNotices = notices.filter((n) => n.pinned).slice(0, 3);
@@ -223,19 +224,30 @@ export default function HomePage() {
                   <span>{ev.venue}</span>
                 </div>
 
-                <div className="pt-3 mt-1 border-t border-border-soft flex items-center justify-between gap-2">
-                  <Link
-                    href={`/events?program=${encodeURIComponent(ev.shortTitle)}#registration-form`}
-                    className="inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
-                  >
-                    নিবন্ধন করুন
-                  </Link>
-                  <Link
-                    href={`/events/${ev.slug}`}
-                    className="text-xs font-semibold text-ink-muted hover:text-accent transition-colors"
-                  >
-                    বিস্তারিত →
-                  </Link>
+                <div className="pt-3 mt-1 border-t border-border-soft space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <Link
+                      href={`/events?program=${encodeURIComponent(ev.shortTitle)}#registration-form`}
+                      className="inline-flex items-center justify-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-4 py-2 rounded-lg transition-colors"
+                    >
+                      নিবন্ধন করুন
+                    </Link>
+                    <Link
+                      href={`/events/${ev.slug}`}
+                      className="text-xs font-semibold text-ink-muted hover:text-accent transition-colors"
+                    >
+                      বিস্তারিত →
+                    </Link>
+                  </div>
+
+                  <ShareActions
+                    variant="compact"
+                    path={`/events/${ev.slug}`}
+                    title={ev.title}
+                    subtitle={`${ev.dateBn} · ${ev.venue}`}
+                    ogImagePath={`/events/${ev.slug}/opengraph-image`}
+                    downloadName={`${ev.slug}-card.png`}
+                  />
                 </div>
               </div>
             </article>

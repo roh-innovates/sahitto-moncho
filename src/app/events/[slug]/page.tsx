@@ -13,6 +13,7 @@ import {
 import { events } from "@/data/events";
 import { siteConfig } from "@/data/siteConfig";
 import { getEventJsonLd } from "@/lib/seo";
+import { ShareActions } from "@/components/ShareActions";
 
 export function generateStaticParams() {
   return events.map((ev) => ({ slug: ev.slug }));
@@ -206,6 +207,17 @@ export default async function EventDetailPage({
               </div>
             </div>
           )}
+
+          {/* আয়োজন শেয়ার বার */}
+          <ShareActions
+            variant="bar"
+            path={`/events/${ev.slug}`}
+            title={ev.title}
+            subtitle={`${ev.dateBn} (${ev.banglaDate}) · ${ev.venue}`}
+            ogImagePath={`/events/${ev.slug}/opengraph-image`}
+            downloadName={`${ev.slug}-card.png`}
+            heading="আয়োজনটি সবার সঙ্গে শেয়ার করুন:"
+          />
         </div>
 
         {/* পার্শ্ববর্তী তথ্য বক্স */}
@@ -273,6 +285,16 @@ export default async function EventDetailPage({
                 </a>
               )}
             </div>
+
+            <ShareActions
+              variant="sidebar"
+              path={`/events/${ev.slug}`}
+              title={ev.title}
+              subtitle={`${ev.dateBn} (${ev.banglaDate}) · ${ev.venue}`}
+              ogImagePath={`/events/${ev.slug}/opengraph-image`}
+              downloadName={`${ev.slug}-card.png`}
+              heading="এই আয়োজনটি শেয়ার করুন"
+            />
           </div>
         </aside>
       </div>

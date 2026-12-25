@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Calendar, Clock, ExternalLink, MapPin } from "lucide-react";
 import { events, type EventCategory } from "@/data/events";
+import { ShareActions } from "./ShareActions";
 
 const FILTER_TABS: ("সব" | EventCategory)[] = [
   "সব",
@@ -119,34 +120,45 @@ export function EventsExplorer() {
                   </p>
                 </div>
 
-                <div className="pt-3 mt-1 border-t border-border-soft flex flex-wrap items-center justify-between gap-2">
-                  {ev.registrationOpen ? (
-                    <a
-                      href={`?program=${encodeURIComponent(ev.shortTitle)}#registration-form`}
-                      className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
-                    >
-                      নিবন্ধন করুন
-                    </a>
-                  ) : ev.pressUrl ? (
-                    <a
-                      href={ev.pressUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-botanical hover:text-accent"
-                    >
-                      <span>{ev.pressOutlet}</span>
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  ) : (
-                    <span className="text-xs text-ink-muted">সম্পন্ন আয়োজন</span>
-                  )}
+                <div className="pt-3 mt-1 border-t border-border-soft space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    {ev.registrationOpen ? (
+                      <a
+                        href={`?program=${encodeURIComponent(ev.shortTitle)}#registration-form`}
+                        className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors"
+                      >
+                        নিবন্ধন করুন
+                      </a>
+                    ) : ev.pressUrl ? (
+                      <a
+                        href={ev.pressUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-botanical hover:text-accent"
+                      >
+                        <span>{ev.pressOutlet}</span>
+                        <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-ink-muted">সম্পন্ন আয়োজন</span>
+                    )}
 
-                  <Link
-                    href={`/events/${ev.slug}`}
-                    className="text-xs font-semibold text-accent hover:underline"
-                  >
-                    বিস্তারিত →
-                  </Link>
+                    <Link
+                      href={`/events/${ev.slug}`}
+                      className="text-xs font-semibold text-accent hover:underline"
+                    >
+                      বিস্তারিত →
+                    </Link>
+                  </div>
+
+                  <ShareActions
+                    variant="compact"
+                    path={`/events/${ev.slug}`}
+                    title={ev.title}
+                    subtitle={`${ev.dateBn} · ${ev.venue}`}
+                    ogImagePath={`/events/${ev.slug}/opengraph-image`}
+                    downloadName={`${ev.slug}-card.png`}
+                  />
                 </div>
               </div>
             </article>
