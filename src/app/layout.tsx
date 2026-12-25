@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Hind_Siliguri, Noto_Serif_Bengali } from "next/font/google";
+import { Noto_Serif_Bengali, Tiro_Bangla } from "next/font/google";
 import { siteConfig } from "@/data/siteConfig";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
-const hindSiliguri = Hind_Siliguri({
+const tiroBangla = Tiro_Bangla({
   subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-hind-siliguri",
+  weight: ["400"],
+  style: ["normal", "italic"],
+  variable: "--font-tiro-bangla",
   display: "swap",
 });
 
 const notoSerifBengali = Noto_Serif_Bengali({
   subsets: ["bengali", "latin"],
-  weight: ["500", "600", "700"],
+  weight: ["400", "500", "600", "700"],
   variable: "--font-noto-serif-bengali",
   display: "swap",
 });
@@ -66,7 +67,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`${hindSiliguri.variable} ${notoSerifBengali.variable}`}
+      className={`${tiroBangla.variable} ${notoSerifBengali.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased selection:bg-tint selection:text-accent">
         <SiteHeader />

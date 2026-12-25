@@ -13,7 +13,7 @@
   --color-tint: #f4ece6;
 
   --font-serif-bn: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
-  --font-sans-bn: var(--font-hind-siliguri), "Hind Siliguri", system-ui, sans-serif;
+  --font-sans-bn: var(--font-tiro-bangla), "Tiro Bangla", var(--font-noto-serif-bengali), Georgia, serif;
 }
 
 @layer base {
@@ -21,15 +21,20 @@
     scroll-behavior: smooth;
     background-color: #faf8f5;
     color: #1e2421;
+    /* Tiro Bangla ফন্টে কেবল ৪০০ ওজন আছে; ব্রাউজারের কৃত্রিম (faux) বোল্ড বন্ধ রাখা হলো */
+    font-synthesis: style;
+    font-synthesis-weight: none;
   }
 
   body {
     background-color: #faf8f5;
     color: #1e2421;
     font-family: var(--font-sans-bn);
-    font-size: 16px;
-    line-height: 1.8;
+    font-size: 17px;
+    line-height: 1.85;
+    font-weight: 400;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
@@ -40,6 +45,12 @@
     font-family: var(--font-serif-bn);
     color: #1e2421;
     line-height: 1.38;
+  }
+
+  strong,
+  b {
+    font-family: var(--font-serif-bn);
+    font-weight: 600;
   }
 }
 

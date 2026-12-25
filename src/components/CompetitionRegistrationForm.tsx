@@ -163,7 +163,7 @@ export function CompetitionRegistrationForm() {
               <img
                 src={siteConfig.logoPath}
                 alt="সাহিত্য মঞ্চ"
-                className="h-12 w-12 rounded-lg border border-border-soft p-1 bg-white object-contain mix-blend-multiply"
+                className="h-12 w-12 rounded-lg border border-border-soft p-0.5 bg-white object-contain mix-blend-multiply"
               />
               <div>
                 <p className="font-serif-bn font-bold text-lg text-ink">

@@ -16,10 +16,10 @@ export function BrandLogo({
 
   const boxSize =
     size === "sm"
-      ? "h-10 w-10 p-1"
+      ? "h-10 w-10 p-0.5"
       : size === "lg"
-      ? "h-14 w-14 p-1.5"
-      : "h-11 w-11 p-1";
+      ? "h-14 w-14 p-1"
+      : "h-12 w-12 p-0.5";
 
   return (
     <div className="flex items-center gap-3">
