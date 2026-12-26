@@ -7,17 +7,96 @@ export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
 // Pango + Fontconfig (fontfile) সমান্তরাল থ্রেডে রেস কন্ডিশন ও নেটিভ ক্যাশ ত্রুটি এড়াতে নিরাপদ সেটিংস
+// Next.js প্রতিটি opengraph-image রাউট বান্ডেল আলাদাভাবে লোড করে, তাই globalThis-এ
+// একক প্রসেস-ব্যাপী কিউ ও স্ট্যাটিক ফুটার ক্যাশ ব্যবহার করলে একাধিক রাউট একসাথে রেন্ডার হলেও
+// Pango/Fontconfig রেস কন্ডিশন (Windows 0xC0000374) ঘটে না।
 sharp.concurrency(1);
 sharp.cache(false);
-let ogRenderQueue: Promise<unknown> = Promise.resolve();
+
+const OG_QUEUE_KEY = Symbol.for("sahitto.ogRenderQueue");
+const OG_STATIC_KEY = Symbol.for("sahitto.ogStaticAssets");
+
+interface OgStaticAssets {
+  brandTitle: { data: Buffer; info: sharp.OutputInfo };
+  brandLocation: { data: Buffer; info: sharp.OutputInfo };
+  logoCard: Buffer | null;
+}
+
+type GlobalOgStore = typeof globalThis & {
+  [OG_QUEUE_KEY]?: Promise<unknown>;
+  [OG_STATIC_KEY]?: OgStaticAssets;
+};
 
 function enqueueOgRender<T>(task: () => Promise<T>): Promise<T> {
-  const next = ogRenderQueue.then(task, task);
-  ogRenderQueue = next.then(
+  const store = globalThis as GlobalOgStore;
+  const prev = store[OG_QUEUE_KEY] ?? Promise.resolve();
+  const next = prev.then(task, task);
+  store[OG_QUEUE_KEY] = next.then(
     () => undefined,
     () => undefined
   );
   return next;
+}
+
+async function getStaticBrandAssets(
+  purnoBoldPath: string,
+  kalpurushFontPath: string
+): Promise<OgStaticAssets> {
+  const store = globalThis as GlobalOgStore;
+  if (store[OG_STATIC_KEY]) return store[OG_STATIC_KEY];
+
+  const brandTitle = await sharp({
+    text: {
+      text: `<span foreground="#1E2421" font_desc="BCC Purno Bold 21">${escapePango(
+        siteConfig.name
+      )}</span>`,
+      fontfile: purnoBoldPath,
+      rgba: true,
+      dpi: 96,
+    },
+  })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+
+  const brandLocation = await sharp({
+    text: {
+      text: `<span foreground="#59615C" font_desc="Kalpurush 15">${escapePango(
+        siteConfig.fullLocation
+      )}</span>`,
+      fontfile: kalpurushFontPath,
+      rgba: true,
+      dpi: 96,
+    },
+  })
+    .png()
+    .toBuffer({ resolveWithObject: true });
+
+  const logoPath = resolveSafePublicAsset(siteConfig.logoPath);
+  let logoCard: Buffer | null = null;
+  if (logoPath) {
+    const innerLogo = await sharp(logoPath)
+      .resize(54, 54, {
+        fit: "contain",
+        background: { r: 255, g: 255, b: 255, alpha: 1 },
+      })
+      .png()
+      .toBuffer();
+
+    const logoFrameSvg = Buffer.from(`
+      <svg width="64" height="64" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="1.5"/>
+      </svg>
+    `);
+
+    logoCard = await sharp(logoFrameSvg)
+      .composite([{ input: innerLogo, left: 5, top: 5 }])
+      .png()
+      .toBuffer();
+  }
+
+  const assets: OgStaticAssets = { brandTitle, brandLocation, logoCard };
+  store[OG_STATIC_KEY] = assets;
+  return assets;
 }
 
 export interface OgCardOptions {
@@ -173,53 +252,11 @@ async function renderBanglaOgCardInternal(
         .toBuffer({ resolveWithObject: true })
     : null;
 
-  // ৪. নিচের ব্র্যান্ড ফুটার টেক্সট (সাহিত্য মঞ্চ · শিবগঞ্জ, চাঁপাইনবাবগঞ্জ)
-  const brandTitle = await sharp({
-    text: {
-      text: `<span foreground="#1E2421" font_desc="BCC Purno Bold 21">${escapePango(
-        siteConfig.name
-      )}</span>`,
-      fontfile: purnoBoldPath,
-      rgba: true,
-      dpi: 96,
-    },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-
-  const brandLocation = await sharp({
-    text: {
-      text: `<span foreground="#59615C" font_desc="Kalpurush 15">${escapePango(
-        siteConfig.fullLocation
-      )}</span>`,
-      fontfile: kalpurushFontPath,
-      rgba: true,
-      dpi: 96,
-    },
-  })
-    .png()
-    .toBuffer({ resolveWithObject: true });
-
-  // ৫. লোগো ফ্রেম (64x64)
-  const logoPath = resolveSafePublicAsset(siteConfig.logoPath);
-  let logoCard: Buffer | null = null;
-  if (logoPath) {
-    const innerLogo = await sharp(logoPath)
-      .resize(54, 54, { fit: "contain", background: { r: 255, g: 255, b: 255, alpha: 1 } })
-      .png()
-      .toBuffer();
-
-    const logoFrameSvg = Buffer.from(`
-      <svg width="64" height="64" xmlns="http://www.w3.org/2000/svg">
-        <rect x="0.5" y="0.5" width="63" height="63" rx="14" fill="#FFFFFF" stroke="#E2D9CE" stroke-width="1.5"/>
-      </svg>
-    `);
-
-    logoCard = await sharp(logoFrameSvg)
-      .composite([{ input: innerLogo, left: 5, top: 5 }])
-      .png()
-      .toBuffer();
-  }
+  // ৪ ও ৫. নিচের ব্র্যান্ড ফুটার ও লোগো ফ্রেম (প্রসেস-ব্যাপী একবার ক্যাশ করা)
+  const { brandTitle, brandLocation, logoCard } = await getStaticBrandAssets(
+    purnoBoldPath,
+    kalpurushFontPath
+  );
 
   // ৬. ডানপাশের কভার / ইভেন্ট ছবি (390×486 রাউন্ডেড কার্ড)
   const coverPath =

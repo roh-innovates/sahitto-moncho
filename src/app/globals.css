@@ -1,16 +1,56 @@
 @import "tailwindcss";
 
+:root {
+  --canvas: #faf8f5;
+  --surface: #ffffff;
+  --border-soft: #eae4dc;
+  --ink: #1e2421;
+  --ink-muted: #59615c;
+  --accent: #8c2d2d;
+  --accent-hover: #732323;
+  --botanical: #2d5a4c;
+  --botanical-soft: #eaf2ef;
+  --tint: #f4ece6;
+}
+
+/* সাহিত্য পাতার পাঠ-থিম (আলো / সেপিয়া / রাত) — হেডার, মূল রচনা, শব্দকোষ, শেয়ার বার ও ফুটারসহ পুরো ভিউপোর্টে কার্যকর */
+html[data-reading-theme="sepia"] {
+  --canvas: #efe2c8;
+  --surface: #f7ecd6;
+  --border-soft: #d9c59e;
+  --ink: #332518;
+  --ink-muted: #66503b;
+  --accent: #8c2d2d;
+  --accent-hover: #732323;
+  --botanical: #265043;
+  --botanical-soft: #dfeadf;
+  --tint: #e8d6b5;
+}
+
+html[data-reading-theme="night"] {
+  --canvas: #141816;
+  --surface: #1d2320;
+  --border-soft: #313b36;
+  --ink: #ede9e0;
+  --ink-muted: #b0b8b3;
+  --accent: #e58a8a;
+  --accent-hover: #f0a1a1;
+  --botanical: #82cbb3;
+  --botanical-soft: #21362f;
+  --tint: #2b2323;
+}
+
 @theme inline {
-  --color-canvas: #faf8f5;
-  --color-surface: #ffffff;
-  --color-border-soft: #eae4dc;
-  --color-ink: #1e2421;
-  --color-ink-muted: #59615c;
-  --color-accent: #8c2d2d;
-  --color-accent-hover: #732323;
-  --color-botanical: #2d5a4c;
-  --color-botanical-soft: #eaf2ef;
-  --color-tint: #f4ece6;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-border-soft: var(--border-soft);
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-botanical: var(--botanical);
+  --color-botanical-soft: var(--botanical-soft);
+  --color-tint: var(--tint);
 
   --font-serif-bn: var(--font-bcc-purno), "BCC Purno", Georgia, serif;
   --font-sans-bn: var(--font-kalpurush), "Kalpurush", var(--font-bcc-purno), Georgia, serif;
@@ -43,16 +83,16 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #faf8f5;
-    color: #1e2421;
+    background-color: var(--canvas);
+    color: var(--ink);
     /* Kalpurush ফন্টে কেবল ৪০০ ওজন আছে; ব্রাউজারের কৃত্রিম (faux) বোল্ড বন্ধ রাখা হলো */
     font-synthesis: style;
     font-synthesis-weight: none;
   }
 
   body {
-    background-color: #faf8f5;
-    color: #1e2421;
+    background-color: var(--canvas);
+    color: var(--ink);
     font-family: var(--font-sans-bn);
     font-size: 18px;
     line-height: 1.48;
@@ -60,6 +100,7 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+    transition: background-color 200ms ease, color 200ms ease;
   }
 
   h1,
@@ -67,7 +108,7 @@
   h3,
   h4 {
     font-family: var(--font-serif-bn);
-    color: #1e2421;
+    color: var(--ink);
     line-height: 1.24;
   }
 
@@ -78,9 +119,18 @@
   }
 }
 
+/* রাত মোডে সলিড লাল CTA বাটন (সদস্য হোন / ফেসবুকে শেয়ার)-এ সাদা লেখার উচ্চ কনট্রাস্ট বজায় রাখা */
+html[data-reading-theme="night"] .bg-accent {
+  background-color: #9e3535;
+  color: #ffffff;
+}
+html[data-reading-theme="night"] .bg-accent:hover {
+  background-color: #b54040;
+}
+
 /* সূক্ষ্ম কাগজের আবহ ও বাঙালি আল্পনা বর্ডার প্যাটার্ন */
 .editorial-paper-bg {
-  background-color: #faf8f5;
+  background-color: var(--canvas);
   background-image:
     radial-gradient(circle at 12% 18%, rgba(140, 45, 45, 0.035) 0%, transparent 45%),
     radial-gradient(circle at 88% 82%, rgba(45, 90, 76, 0.04) 0%, transparent 48%),

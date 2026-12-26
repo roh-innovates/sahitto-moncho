@@ -43,7 +43,11 @@ const ALL_ENTRIES: SearchEntry[] = [
     title: w.title,
     subtitle: `${w.category} · ${w.author} · ${w.readingTime}`,
     href: `/sahitya/${w.slug}`,
-    searchText: `${w.title} ${w.category} ${w.author} ${w.excerpt}`.toLowerCase(),
+    searchText: `${w.title} ${w.category} ${w.author} ${w.excerpt} ${
+      w.sourceNote ?? ""
+    } ${(w.regionalWords ?? [])
+      .map((r) => `${r.regional} ${r.standard}`)
+      .join(" ")}`.toLowerCase(),
   })),
   ...events.map((ev) => ({
     id: `e-${ev.slug}`,

@@ -18,6 +18,15 @@ const nextConfig: NextConfig = {
   images: {
     unoptimized: true,
   },
+  async redirects() {
+    return [
+      {
+        source: "/sahitya/harche-ancholik-bhashar-dosha",
+        destination: "/sahitya/harghe-ancholik-bhashar-dosha",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
