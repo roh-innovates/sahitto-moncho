@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SahityaExplorer } from "@/components/SahityaExplorer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildPageOgImageUrl } from "@/lib/seo";
 
 const sahityaOgImage = buildPageOgImageUrl({
@@ -34,7 +35,11 @@ export default function SahityaPage() {
   return (
     <div>
       <section className="editorial-paper-bg border-b border-border-soft">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <Breadcrumbs
+            className="mb-4"
+            items={[{ label: "নীড়", href: "/" }, { label: "সাহিত্য পাতা" }]}
+          />
           <div className="max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-accent bg-surface border border-accent/20 px-3 py-1 rounded-full">
               অনলাইন সাহিত্য পত্রিকা

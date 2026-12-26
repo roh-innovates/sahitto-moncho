@@ -12,8 +12,32 @@
   --color-botanical-soft: #eaf2ef;
   --color-tint: #f4ece6;
 
-  --font-serif-bn: var(--font-noto-serif-bengali), "Noto Serif Bengali", Georgia, serif;
-  --font-sans-bn: var(--font-tiro-bangla), "Tiro Bangla", var(--font-noto-serif-bengali), Georgia, serif;
+  --font-serif-bn: var(--font-bcc-purno), "BCC Purno", Georgia, serif;
+  --font-sans-bn: var(--font-kalpurush), "Kalpurush", var(--font-bcc-purno), Georgia, serif;
+
+  /* কালপুরুষ ও পূর্ণ ফন্টের জন্য প্রথম আলো-ধাঁচের কমপ্যাক্ট লাইন-হাইট ও আরামদায়ক বডি স্কেল */
+  --text-xs: 0.875rem;
+  --text-xs--line-height: 1.32;
+  --text-sm: 1rem;
+  --text-sm--line-height: 1.42;
+  --text-base: 1.125rem;
+  --text-base--line-height: 1.48;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.32;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.28;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.24;
+  --text-3xl: 1.95rem;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.35rem;
+  --text-4xl--line-height: 1.18;
+
+  --leading-tight: 1.16;
+  --leading-snug: 1.24;
+  --leading-normal: 1.38;
+  --leading-relaxed: 1.46;
+  --leading-loose: 1.62;
 }
 
 @layer base {
@@ -21,7 +45,7 @@
     scroll-behavior: smooth;
     background-color: #faf8f5;
     color: #1e2421;
-    /* Tiro Bangla ফন্টে কেবল ৪০০ ওজন আছে; ব্রাউজারের কৃত্রিম (faux) বোল্ড বন্ধ রাখা হলো */
+    /* Kalpurush ফন্টে কেবল ৪০০ ওজন আছে; ব্রাউজারের কৃত্রিম (faux) বোল্ড বন্ধ রাখা হলো */
     font-synthesis: style;
     font-synthesis-weight: none;
   }
@@ -30,8 +54,8 @@
     background-color: #faf8f5;
     color: #1e2421;
     font-family: var(--font-sans-bn);
-    font-size: 17px;
-    line-height: 1.85;
+    font-size: 18px;
+    line-height: 1.48;
     font-weight: 400;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -44,7 +68,7 @@
   h4 {
     font-family: var(--font-serif-bn);
     color: #1e2421;
-    line-height: 1.38;
+    line-height: 1.24;
   }
 
   strong,
@@ -65,13 +89,13 @@
 }
 
 .prose-bn p {
-  line-height: 1.9;
-  margin-bottom: 1.35em;
+  line-height: 1.54;
+  margin-bottom: 1em;
 }
 
 .poetry-bn p {
-  line-height: 2.1;
-  margin-bottom: 1.6em;
+  line-height: 1.68;
+  margin-bottom: 1.2em;
   white-space: pre-line;
 }
 

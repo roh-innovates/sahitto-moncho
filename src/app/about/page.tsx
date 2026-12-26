@@ -14,6 +14,7 @@ import { advisoryBoard, executiveCommittee } from "@/data/committee";
 import { SectionHeading } from "@/components/SectionHeading";
 import { PersonAvatar } from "@/components/PersonAvatar";
 import { AlponaDivider } from "@/components/AlponaDivider";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildPageOgImageUrl } from "@/lib/seo";
 
 const aboutOgImage = buildPageOgImageUrl({
@@ -76,7 +77,11 @@ export default function AboutPage() {
     <div>
       {/* পাতার শিরোনাম ব্যানার */}
       <section className="editorial-paper-bg border-b border-border-soft">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+          <Breadcrumbs
+            className="mb-4"
+            items={[{ label: "নীড়", href: "/" }, { label: "আমাদের সম্পর্কে" }]}
+          />
           <div className="max-w-3xl space-y-4">
             <span className="inline-flex items-center gap-2 text-xs font-semibold text-accent bg-surface border border-accent/20 px-3 py-1 rounded-full">
               সংগঠন পরিচিতি

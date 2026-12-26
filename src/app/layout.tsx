@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Noto_Serif_Bengali, Tiro_Bangla } from "next/font/google";
+import localFont from "next/font/local";
 import { siteConfig } from "@/data/siteConfig";
 import {
   getOrganizationJsonLd,
@@ -8,20 +8,36 @@ import {
 } from "@/lib/seo";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { BackToTop } from "@/components/BackToTop";
 import "./globals.css";
 
-const tiroBangla = Tiro_Bangla({
-  subsets: ["bengali", "latin"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-tiro-bangla",
+const kalpurush = localFont({
+  src: "../assets/fonts/Kalpurush.ttf",
+  weight: "400",
+  style: "normal",
+  variable: "--font-kalpurush",
   display: "swap",
 });
 
-const notoSerifBengali = Noto_Serif_Bengali({
-  subsets: ["bengali", "latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-noto-serif-bengali",
+const bccPurno = localFont({
+  src: [
+    {
+      path: "../assets/fonts/BCCPurno-Regular.ttf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/BCCPurno-Semibold.ttf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "../assets/fonts/BCCPurno-Bold.ttf",
+      weight: "700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-bcc-purno",
   display: "swap",
 });
 
@@ -88,7 +104,7 @@ export default function RootLayout({
   return (
     <html
       lang="bn"
-      className={`${tiroBangla.variable} ${notoSerifBengali.variable}`}
+      className={`${kalpurush.variable} ${bccPurno.variable}`}
     >
       <body className="min-h-screen flex flex-col bg-canvas text-ink antialiased selection:bg-tint selection:text-accent">
         <script
@@ -100,6 +116,7 @@ export default function RootLayout({
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />
+        <BackToTop />
       </body>
     </html>
   );

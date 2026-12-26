@@ -6,6 +6,20 @@ import { siteConfig } from "@/data/siteConfig";
 export const OG_WIDTH = 1200;
 export const OG_HEIGHT = 630;
 
+// Pango + Fontconfig (fontfile) সমান্তরাল থ্রেডে রেস কন্ডিশন ও নেটিভ ক্যাশ ত্রুটি এড়াতে নিরাপদ সেটিংস
+sharp.concurrency(1);
+sharp.cache(false);
+let ogRenderQueue: Promise<unknown> = Promise.resolve();
+
+function enqueueOgRender<T>(task: () => Promise<T>): Promise<T> {
+  const next = ogRenderQueue.then(task, task);
+  ogRenderQueue = next.then(
+    () => undefined,
+    () => undefined
+  );
+  return next;
+}
+
 export interface OgCardOptions {
   badge: string;
   title: string;
@@ -53,22 +67,28 @@ function resolveSafePublicAsset(relativePath?: string): string | null {
  * HarfBuzz + Pango সমৃদ্ধ sharp ইঞ্জিন দিয়ে ১০০% নির্ভুল বাংলা যুক্তাক্ষরসহ
  * 1200×630 ডাইনামিক ফেসবুক/OpenGraph প্রিভিউ কার্ড (PNG) তৈরি করে।
  */
-export async function renderBanglaOgCard(
+export function renderBanglaOgCard(
   options: OgCardOptions
 ): Promise<Buffer> {
-  const notoFontPath = path.join(
+  return enqueueOgRender(() => renderBanglaOgCardInternal(options));
+}
+
+async function renderBanglaOgCardInternal(
+  options: OgCardOptions
+): Promise<Buffer> {
+  const purnoBoldPath = path.join(
     process.cwd(),
     "src",
     "assets",
     "fonts",
-    "NotoSerifBengali.ttf"
+    "BCCPurno-Bold.ttf"
   );
-  const tiroFontPath = path.join(
+  const kalpurushFontPath = path.join(
     process.cwd(),
     "src",
     "assets",
     "fonts",
-    "TiroBangla-Regular.ttf"
+    "Kalpurush.ttf"
   );
 
   const tone = options.tone ?? "accent";
@@ -83,13 +103,13 @@ export async function renderBanglaOgCard(
     : "";
   const metaText = options.meta ? truncateText(options.meta, 92) : "";
 
-  // ১. পিল ব্যাজ টেক্সট (Tiro Bangla)
+  // ১. পিল ব্যাজ টেক্সট (Kalpurush)
   const badgeLabel = await sharp({
     text: {
-      text: `<span foreground="${badgeFg}" font_desc="Tiro Bangla 17">${escapePango(
+      text: `<span foreground="${badgeFg}" font_desc="Kalpurush 17">${escapePango(
         badgeText
       )}</span>`,
-      fontfile: tiroFontPath,
+      fontfile: kalpurushFontPath,
       rgba: true,
       dpi: 96,
     },
@@ -100,36 +120,36 @@ export async function renderBanglaOgCard(
   const pillW = Math.min(620, badgeLabel.info.width + 44);
   const pillH = Math.max(40, badgeLabel.info.height + 16);
 
-  // ২. মূল বাংলা শিরোনাম (Noto Serif Bengali Bold — দৈর্ঘ্য অনুযায়ী সাইজ সামঞ্জস্য)
+  // ২. মূল বাংলা শিরোনাম (BCC Purno Bold — দৈর্ঘ্য অনুযায়ী সাইজ সামঞ্জস্য)
   const titleLen = Array.from(titleText).length;
   const titlePt = titleLen > 62 ? 29 : titleLen > 40 ? 33 : 38;
   const titleBlock = await sharp({
     text: {
-      text: `<span foreground="#1E2421" font_desc="Noto Serif Bengali Bold ${titlePt}">${escapePango(
+      text: `<span foreground="#1E2421" font_desc="BCC Purno Bold ${titlePt}">${escapePango(
         titleText
       )}</span>`,
-      fontfile: notoFontPath,
+      fontfile: purnoBoldPath,
       width: 635,
       rgba: true,
       dpi: 96,
-      spacing: 7,
+      spacing: 2,
     },
   })
     .png()
     .toBuffer({ resolveWithObject: true });
 
-  // ৩. সাবটাইটেল / লেখক ও মেটা তথ্য (Tiro Bangla)
+  // ৩. সাবটাইটেল / লেখক ও মেটা তথ্য (Kalpurush)
   const subtitleBlock = subtitleText
     ? await sharp({
         text: {
-          text: `<span foreground="#59615C" font_desc="Tiro Bangla 19">${escapePango(
+          text: `<span foreground="#59615C" font_desc="Kalpurush 20">${escapePango(
             subtitleText
           )}</span>`,
-          fontfile: tiroFontPath,
+          fontfile: kalpurushFontPath,
           width: 630,
           rgba: true,
           dpi: 96,
-          spacing: 5,
+          spacing: 1,
         },
       })
         .png()
@@ -139,14 +159,14 @@ export async function renderBanglaOgCard(
   const metaBlock = metaText
     ? await sharp({
         text: {
-          text: `<span foreground="#8C2D2D" font_desc="Tiro Bangla 18">${escapePango(
+          text: `<span foreground="#8C2D2D" font_desc="Kalpurush 19">${escapePango(
             metaText
           )}</span>`,
-          fontfile: tiroFontPath,
+          fontfile: kalpurushFontPath,
           width: 630,
           rgba: true,
           dpi: 96,
-          spacing: 4,
+          spacing: 1,
         },
       })
         .png()
@@ -156,10 +176,10 @@ export async function renderBanglaOgCard(
   // ৪. নিচের ব্র্যান্ড ফুটার টেক্সট (সাহিত্য মঞ্চ · শিবগঞ্জ, চাঁপাইনবাবগঞ্জ)
   const brandTitle = await sharp({
     text: {
-      text: `<span foreground="#1E2421" font_desc="Noto Serif Bengali Bold 21">${escapePango(
+      text: `<span foreground="#1E2421" font_desc="BCC Purno Bold 21">${escapePango(
         siteConfig.name
       )}</span>`,
-      fontfile: notoFontPath,
+      fontfile: purnoBoldPath,
       rgba: true,
       dpi: 96,
     },
@@ -169,10 +189,10 @@ export async function renderBanglaOgCard(
 
   const brandLocation = await sharp({
     text: {
-      text: `<span foreground="#59615C" font_desc="Tiro Bangla 15">${escapePango(
+      text: `<span foreground="#59615C" font_desc="Kalpurush 15">${escapePango(
         siteConfig.fullLocation
       )}</span>`,
-      fontfile: tiroFontPath,
+      fontfile: kalpurushFontPath,
       rgba: true,
       dpi: 96,
     },

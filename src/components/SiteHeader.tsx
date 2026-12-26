@@ -3,14 +3,25 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Calendar, MapPin, Menu, X, ExternalLink, UserPlus } from "lucide-react";
+import {
+  Calendar,
+  MapPin,
+  Menu,
+  Search,
+  X,
+  ExternalLink,
+  UserPlus,
+} from "lucide-react";
 import { siteConfig } from "@/data/siteConfig";
 import { getBanglaCalendarDate, getGregorianDateBn } from "@/lib/bengali";
 import { BrandLogo } from "./BrandLogo";
+import { GlobalSearchModal } from "./GlobalSearchModal";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [dates, setDates] = useState<{ bangla: string; gregorian: string }>({
     bangla: "",
     gregorian: "",
@@ -25,7 +36,25 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
     setMobileOpen(false);
+    setSearchOpen(false);
   }, [pathname]);
 
   const isActive = (href: string) => {
@@ -72,9 +101,13 @@ export function SiteHeader() {
       </div>
 
       {/* প্রধান নেভিগেশন বার — স্ক্রলের সময় শুধু এটিই উপরে স্থির থাকবে */}
-      <header className="sticky top-0 z-40 no-print bg-canvas/95 backdrop-blur-md border-b border-border-soft">
+      <header
+        className={`sticky top-0 z-40 no-print bg-canvas/95 backdrop-blur-md border-b border-border-soft transition-shadow duration-200 ${
+          scrolled ? "shadow-[0_4px_18px_rgba(30,36,33,0.07)]" : ""
+        }`}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="h-[74px] flex items-center justify-between gap-4">
+          <div className="h-[68px] sm:h-[74px] flex items-center justify-between gap-2 sm:gap-4">
             <Link
               href="/"
               className="focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded-xl"
@@ -94,7 +127,7 @@ export function SiteHeader() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className={`px-3 py-2 rounded-lg text-[15px] font-medium transition-colors ${
+                    className={`px-3 py-2 rounded-lg text-[16.5px] font-medium transition-colors ${
                       active
                         ? "text-accent bg-tint/85 font-semibold"
                         : "text-ink/85 hover:text-accent hover:bg-tint/50"
@@ -106,11 +139,21 @@ export function SiteHeader() {
               })}
             </nav>
 
-            {/* ডানদিকের প্রধান CTA বাটন + মোবাইল মেনু টগল */}
-            <div className="flex items-center gap-2.5">
+            {/* ডানদিকের অনুসন্ধান, প্রধান CTA বাটন + মোবাইল মেনু টগল */}
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => setSearchOpen(true)}
+                aria-label="সাইটে খুঁজুন"
+                title="অনুসন্ধান করুন"
+                className="inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-border-soft bg-surface text-ink hover:text-accent hover:border-accent/40 transition-colors cursor-pointer shrink-0"
+              >
+                <Search className="h-4 w-4 sm:h-[18px] sm:w-[18px]" strokeWidth={1.75} />
+              </button>
+
               <Link
                 href={siteConfig.ctaLink.href}
-                className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg shadow-xs transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-white text-xs sm:text-sm font-semibold px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-lg shadow-xs transition-colors whitespace-nowrap shrink-0"
               >
                 <UserPlus className="h-4 w-4 shrink-0" strokeWidth={1.75} />
                 <span>{siteConfig.ctaLink.label}</span>
@@ -119,7 +162,7 @@ export function SiteHeader() {
               <button
                 type="button"
                 onClick={() => setMobileOpen((prev) => !prev)}
-                className="xl:hidden inline-flex items-center justify-center h-10 w-10 rounded-lg border border-border-soft bg-surface text-ink hover:text-accent hover:border-accent/40 transition-colors"
+                className="xl:hidden inline-flex items-center justify-center h-9 w-9 sm:h-10 sm:w-10 rounded-lg border border-border-soft bg-surface text-ink hover:text-accent hover:border-accent/40 transition-colors shrink-0"
                 aria-expanded={mobileOpen}
                 aria-label={mobileOpen ? "মেনু বন্ধ করুন" : "মেনু খুলুন"}
               >
@@ -176,6 +219,8 @@ export function SiteHeader() {
           </div>
         )}
       </header>
+
+      <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </>
   );
 }

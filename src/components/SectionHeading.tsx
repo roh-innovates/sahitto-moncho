@@ -33,7 +33,11 @@ export function SectionHeading({
             {eyebrow}
           </span>
         )}
-        <h2 className="text-2xl sm:text-3xl font-serif-bn font-bold text-ink tracking-tight">
+        <h2
+          className={`text-2xl sm:text-3xl font-serif-bn font-bold text-ink tracking-tight ${
+            centered ? "" : "border-l-[3.5px] border-accent pl-3.5"
+          }`}
+        >
           {title}
         </h2>
         {subtitle && (

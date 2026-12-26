@@ -30,6 +30,8 @@ export default function HomePage() {
   const upcomingEvents = events.filter((e) => e.status === "upcoming").slice(0, 3);
   const recentHighlights = events.filter((e) => e.status === "past");
   const featuredWritings = writings.slice(0, 4);
+  const leadWriting = featuredWritings[0];
+  const secondaryWritings = featuredWritings.slice(1, 4);
   const previewGallery = galleryPhotos.slice(0, 6);
 
   return (
@@ -45,13 +47,13 @@ export default function HomePage() {
               </div>
 
               <div className="space-y-3">
-                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-serif-bn font-bold text-ink leading-[1.28] tracking-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-[2.85rem] font-serif-bn font-bold text-ink leading-[1.2] tracking-tight">
                   {siteConfig.name}
-                  <span className="block text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-accent mt-2">
+                  <span className="block text-xl sm:text-2xl lg:text-[1.75rem] font-semibold text-accent mt-1.5">
                     {siteConfig.motto}
                   </span>
                 </h1>
-                <p className="text-base sm:text-[17px] text-ink-muted leading-relaxed max-w-xl">
+                <p className="text-base sm:text-[19px] text-ink-muted leading-relaxed max-w-xl">
                   শিবগঞ্জ, চাঁপাইনবাবগঞ্জের কবি, লেখক, আবৃত্তিশিল্পী, সংগীতপ্রেমী ও
                   সংস্কৃতিবান্ধব মানুষের সম্মিলিত প্রাঙ্গণ। কবিতা, পাঠচক্র, প্রতিযোগিতা,
                   গুণীজন সংবর্ধনা এবং চাঁপাইনবাবগঞ্জের আঞ্চলিক ভাষা ও গম্ভীরা ঐতিহ্য সংরক্ষণে
@@ -333,7 +335,7 @@ export default function HomePage() {
               <BookOpen className="h-3.5 w-3.5" />
               অনলাইন সাহিত্য পত্রিকা
             </span>
-            <h2 className="text-2xl sm:text-3xl font-serif-bn font-bold text-ink">
+            <h2 className="text-2xl sm:text-3xl font-serif-bn font-bold text-ink border-l-[3.5px] border-accent pl-3.5">
               সাহিত্য পাতা — নির্বাচিত লেখা
             </h2>
             <p className="text-sm sm:text-base text-ink-muted">
@@ -358,62 +360,114 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {featuredWritings.map((item) => (
-            <article
-              key={item.slug}
-              className="bg-surface rounded-2xl border border-border-soft overflow-hidden flex flex-col hover:border-accent/35 transition-colors"
-            >
+        {/* প্রথম আলো-ধাঁচের সম্পাদকীয় লিড + তালিকা বিন্যাস */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          {leadWriting && (
+            <article className="lg:col-span-6 bg-surface rounded-2xl border border-border-soft overflow-hidden flex flex-col hover:border-accent/40 hover:shadow-[0_6px_24px_rgba(30,36,33,0.06)] transition-all duration-200">
               <Link
-                href={`/sahitya/${item.slug}`}
-                className="block aspect-[16/10] bg-tint overflow-hidden"
+                href={`/sahitya/${leadWriting.slug}`}
+                className="block relative aspect-[16/10] bg-tint overflow-hidden"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src={item.coverImage}
-                  alt={item.coverAlt}
+                  src={leadWriting.coverImage}
+                  alt={leadWriting.coverAlt}
                   loading="lazy"
                   className="h-full w-full object-cover hover:scale-[1.03] transition-transform duration-500"
                 />
+                <span className="absolute top-3 left-3 text-xs font-medium bg-surface/95 text-accent border border-accent/20 px-3 py-1 rounded-full">
+                  নির্বাচিত প্রধান লেখা
+                </span>
               </Link>
-              <div className="p-4 sm:p-5 flex-1 flex flex-col gap-2.5">
-                <div className="flex items-center justify-between gap-2 text-[11px]">
+              <div className="p-5 sm:p-6 flex-1 flex flex-col gap-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                   <span className="font-semibold text-accent bg-tint px-2.5 py-0.5 rounded-full">
-                    {item.category}
+                    {leadWriting.category}
                   </span>
                   <span className="inline-flex items-center gap-1 text-ink-muted">
-                    <Clock className="h-3 w-3" />
-                    {item.readingTime}
+                    <Clock className="h-3.5 w-3.5" />
+                    পাঠকাল: {leadWriting.readingTime}
                   </span>
                 </div>
 
-                <h3 className="text-base font-serif-bn font-bold text-ink leading-snug">
+                <h3 className="text-xl sm:text-2xl font-serif-bn font-bold text-ink leading-snug">
                   <Link
-                    href={`/sahitya/${item.slug}`}
+                    href={`/sahitya/${leadWriting.slug}`}
                     className="hover:text-accent transition-colors"
                   >
-                    {item.title}
+                    {leadWriting.title}
                   </Link>
                 </h3>
 
-                <p className="text-xs sm:text-sm text-ink-muted line-clamp-3 flex-1">
-                  {item.excerpt}
+                <p className="text-sm sm:text-base text-ink-muted line-clamp-3 flex-1">
+                  {leadWriting.excerpt}
                 </p>
 
-                <div className="pt-2.5 mt-1 border-t border-border-soft flex items-center justify-between gap-2 text-xs">
-                  <span className="text-ink font-medium truncate">
-                    {item.author}
+                <div className="pt-3 mt-1 border-t border-border-soft flex items-center justify-between gap-2 text-xs">
+                  <span className="text-ink font-medium">
+                    {leadWriting.author} · {leadWriting.dateBn}
                   </span>
                   <Link
-                    href={`/sahitya/${item.slug}`}
+                    href={`/sahitya/${leadWriting.slug}`}
                     className="text-accent font-semibold shrink-0 hover:underline"
                   >
-                    পড়ুন
+                    সম্পূর্ণ পড়ুন →
                   </Link>
                 </div>
               </div>
             </article>
-          ))}
+          )}
+
+          <div className="lg:col-span-6 bg-surface rounded-2xl border border-border-soft divide-y divide-border-soft flex flex-col justify-between">
+            {secondaryWritings.map((item) => (
+              <article
+                key={item.slug}
+                className="group p-4 sm:p-5 flex gap-4 items-start hover:bg-canvas/70 transition-colors first:rounded-t-2xl last:rounded-b-2xl"
+              >
+                <Link
+                  href={`/sahitya/${item.slug}`}
+                  className="w-28 sm:w-36 aspect-[4/3] rounded-xl bg-tint overflow-hidden shrink-0 border border-border-soft/70"
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={item.coverImage}
+                    alt={item.coverAlt}
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                </Link>
+
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs">
+                    <span className="text-accent bg-tint px-2 py-0.5 rounded-full">
+                      {item.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-ink-muted">
+                      <Clock className="h-3 w-3" />
+                      {item.readingTime}
+                    </span>
+                  </div>
+
+                  <h3 className="text-base sm:text-lg font-serif-bn font-bold text-ink leading-snug">
+                    <Link
+                      href={`/sahitya/${item.slug}`}
+                      className="group-hover:text-accent transition-colors"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-ink-muted line-clamp-2">
+                    {item.excerpt}
+                  </p>
+
+                  <p className="text-xs text-ink-muted pt-0.5">
+                    {item.author}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 

@@ -19,10 +19,10 @@ export function BrandLogo({
       ? "h-10 w-10 p-0.5"
       : size === "lg"
       ? "h-14 w-14 p-1"
-      : "h-12 w-12 p-0.5";
+      : "h-10 w-10 sm:h-12 sm:w-12 p-0.5";
 
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center gap-2 sm:gap-3 min-w-0">
       <div
         className={`${boxSize} rounded-xl bg-white border border-border-soft shadow-[0_1px_3px_rgba(30,36,33,0.06)] flex items-center justify-center shrink-0 overflow-hidden`}
       >
@@ -51,20 +51,24 @@ export function BrandLogo({
         )}
       </div>
 
-      <div className="leading-tight">
+      <div className="leading-tight min-w-0">
         <span
-          className={`block font-serif-bn font-bold tracking-tight text-ink ${
+          className={`block font-serif-bn font-bold tracking-tight text-ink whitespace-nowrap ${
             size === "lg"
               ? "text-xl sm:text-2xl"
               : size === "sm"
               ? "text-base"
-              : "text-lg sm:text-[1.22rem]"
+              : "text-[17px] sm:text-[1.22rem]"
           }`}
         >
           {siteConfig.name}
         </span>
         {showSubtitle && (
-          <span className="block text-[11.5px] sm:text-xs text-ink-muted mt-0.5">
+          <span
+            className={`text-[11.5px] sm:text-xs text-ink-muted mt-0.5 whitespace-nowrap ${
+              size === "md" ? "hidden sm:block" : "block"
+            }`}
+          >
             {siteConfig.shortLocation}
           </span>
         )}

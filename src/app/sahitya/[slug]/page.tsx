@@ -54,6 +54,13 @@ export default async function SahityaDetailPage({
     notFound();
   }
 
+  const currentIdx = writings.findIndex((w) => w.slug === article.slug);
+  const prevArticle = currentIdx > 0 ? writings[currentIdx - 1] : null;
+  const nextArticle =
+    currentIdx >= 0 && currentIdx < writings.length - 1
+      ? writings[currentIdx + 1]
+      : null;
+
   const related = writings.filter((w) => w.slug !== article.slug).slice(0, 2);
   const jsonLd = getArticleJsonLd(article);
 
@@ -63,7 +70,12 @@ export default async function SahityaDetailPage({
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <ArticleReader article={article} related={related} />
+      <ArticleReader
+        article={article}
+        related={related}
+        prevArticle={prevArticle}
+        nextArticle={nextArticle}
+      />
     </>
   );
 }

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  ArrowLeft,
   Calendar,
+  CalendarPlus,
   CheckCircle2,
   Clock,
   ExternalLink,
@@ -13,6 +13,9 @@ import {
 import { events } from "@/data/events";
 import { siteConfig } from "@/data/siteConfig";
 import { getEventJsonLd } from "@/lib/seo";
+import { buildGoogleCalendarUrl } from "@/lib/calendar";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { ReadingProgressBar } from "@/components/ReadingProgressBar";
 import { ShareActions } from "@/components/ShareActions";
 
 export function generateStaticParams() {
@@ -62,20 +65,25 @@ export default async function EventDetailPage({
   }
 
   const jsonLd = getEventJsonLd(ev);
+  const calendarUrl = ev.status === "upcoming" ? buildGoogleCalendarUrl(ev) : null;
 
   return (
-    <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <Link
-        href="/events"
-        className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-muted hover:text-accent mb-6 transition-colors"
-      >
-        <ArrowLeft className="h-4 w-4" />
-        <span>সকল অনুষ্ঠান ও প্রতিযোগিতায় ফিরে যান</span>
-      </Link>
+    <>
+      <ReadingProgressBar />
+      <article className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
+        <Breadcrumbs
+          className="mb-5"
+          items={[
+            { label: "নীড়", href: "/" },
+            { label: "অনুষ্ঠান ও প্রতিযোগিতা", href: "/events" },
+            { label: ev.category },
+          ]}
+        />
 
       {/* শিরোনাম ও মেটা */}
       <header className="space-y-4 mb-8">
@@ -273,6 +281,18 @@ export default async function EventDetailPage({
                 </Link>
               )}
 
+              {calendarUrl && (
+                <a
+                  href={calendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-1.5 bg-canvas hover:bg-tint text-ink border border-border-soft hover:border-accent/35 text-sm px-4 py-2.5 rounded-xl transition-colors"
+                >
+                  <CalendarPlus className="h-4 w-4 text-botanical" />
+                  <span>গুগল ক্যালেন্ডারে যুক্ত করুন</span>
+                </a>
+              )}
+
               {ev.pressUrl && (
                 <a
                   href={ev.pressUrl}
@@ -298,6 +318,7 @@ export default async function EventDetailPage({
           </div>
         </aside>
       </div>
-    </article>
+      </article>
+    </>
   );
 }
