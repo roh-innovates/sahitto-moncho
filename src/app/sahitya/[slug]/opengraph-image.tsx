@@ -24,10 +24,12 @@ export default async function WritingOpenGraphImage({
       ? {
           badge: `সাহিত্য পাতা · ${article.category}`,
           title: article.title,
-          meta: `লেখক: ${article.author} · পাঠকাল: ${article.readingTime}`,
+          meta: article.isInterview
+            ? `${article.author} · পাঠকাল: ${article.readingTime}`
+            : `লেখক: ${article.author} · পাঠকাল: ${article.readingTime}`,
           subtitle: article.excerpt,
-          coverImagePath: article.coverImage,
-          tone: "accent",
+          coverImagePath: article.ogCoverImage ?? article.coverImage,
+          tone: article.isInterview ? "botanical" : "accent",
         }
       : {
           badge: "সাহিত্য পাতা",

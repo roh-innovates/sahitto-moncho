@@ -1,15 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowLeft,
   ArrowRight,
   BookMarked,
   BookOpen,
   Calendar,
+  Camera,
   Clock,
   Languages,
+  Mic,
   Moon,
   Sun,
 } from "lucide-react";
@@ -284,23 +286,114 @@ export function ArticleReader({
             </div>
           </header>
 
-          {/* প্রচ্ছদ চিত্র */}
-          <figure
-            style={{
-              backgroundColor: palette.cardBg,
-              borderColor: palette.cardBorder,
-            }}
-            className="p-2 rounded-2xl border mb-8 transition-colors duration-200"
-          >
-            <div className="aspect-[16/9] rounded-xl overflow-hidden bg-tint">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={article.coverImage}
-                alt={article.coverAlt}
-                className="h-full w-full object-cover"
-              />
-            </div>
-          </figure>
+          {/* প্রচ্ছদ চিত্র অথবা সাক্ষাৎকারের সম্পাদকীয় পরিচিতি + মূল পোর্ট্রেট */}
+          {article.interviewProfile ? (
+            <section
+              style={{
+                backgroundColor: palette.cardBg,
+                borderColor: palette.cardBorder,
+              }}
+              className="rounded-2xl border p-5 sm:p-7 mb-8 transition-colors duration-200"
+            >
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 sm:gap-7 items-start">
+                <figure className="sm:col-span-4 space-y-2.5">
+                  <div
+                    style={{
+                      backgroundColor: palette.pageBg,
+                      borderColor: palette.cardBorder,
+                    }}
+                    className="p-2 rounded-xl border overflow-hidden"
+                  >
+                    <div className="aspect-[3/4] rounded-lg overflow-hidden bg-tint">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={article.interviewProfile.portrait}
+                        alt={article.interviewProfile.portraitAlt}
+                        className="h-full w-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                  <figcaption className="text-center space-y-0.5 px-1">
+                    <p
+                      style={{ color: palette.headingColor }}
+                      className="text-sm font-serif-bn font-bold"
+                    >
+                      {article.interviewProfile.intervieweeName}
+                    </p>
+                    <p
+                      style={{ color: palette.mutedColor }}
+                      className="text-xs leading-snug"
+                    >
+                      {article.interviewProfile.intervieweeRole}
+                    </p>
+                  </figcaption>
+                </figure>
+
+                <div className="sm:col-span-8 space-y-3.5">
+                  <div className="inline-flex items-center gap-1.5 text-xs font-medium text-accent bg-tint px-3 py-1 rounded-full">
+                    <Mic className="h-3.5 w-3.5 shrink-0" />
+                    <span>সম্পাদকীয় ভূমিকা</span>
+                  </div>
+
+                  <div
+                    style={{
+                      fontSize: `${Math.max(16, fontSize - 1)}px`,
+                      color: palette.textColor,
+                    }}
+                    className="prose-bn space-y-3"
+                  >
+                    {article.interviewProfile.introParagraphs.map((para, i) => (
+                      <p key={i} className="last:mb-0">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+
+                  <p
+                    style={{
+                      borderColor: palette.cardBorder,
+                      color: palette.mutedColor,
+                    }}
+                    className="pt-3 border-t text-xs sm:text-sm font-medium"
+                  >
+                    {article.interviewProfile.interviewerLine}
+                  </p>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <figure
+              style={{
+                backgroundColor: palette.cardBg,
+                borderColor: palette.cardBorder,
+              }}
+              className="p-2 rounded-2xl border mb-8 transition-colors duration-200"
+            >
+              <div
+                className={`${
+                  article.coverCaption ? "aspect-[16/11]" : "aspect-[16/9]"
+                } rounded-xl overflow-hidden bg-tint`}
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={article.coverImage}
+                  alt={article.coverAlt}
+                  className={`h-full w-full object-cover ${
+                    article.coverCaption ? "object-top" : ""
+                  }`}
+                />
+              </div>
+              {article.coverCaption && (
+                <figcaption
+                  style={{ color: palette.mutedColor }}
+                  className="pt-2.5 pb-1 px-2 text-xs sm:text-sm leading-snug flex items-start gap-2"
+                >
+                  <Camera className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" />
+                  <span>{article.coverCaption}</span>
+                </figcaption>
+              )}
+            </figure>
+          )}
 
           {/* মূল রচনা (মনোযোগী পাঠক স্তম্ভ — আলো/সেপিয়া/রাত থিমসহ) */}
           <div
@@ -314,11 +407,143 @@ export function ArticleReader({
               article.isPoetry ? "poetry-bn font-serif-bn" : "prose-bn"
             }`}
           >
-            {article.content.map((para, idx) => (
-              <p key={idx} className="last:mb-0">
-                {para}
-              </p>
-            ))}
+            {article.content.map((para, idx) => {
+              const inlineAfter = article.inlineImages?.filter(
+                (img) => img.afterParagraphIndex === idx
+              );
+
+              let renderedPara: ReactNode;
+              if (article.isInterview) {
+                const isQuestion = para.startsWith("সম্পাদকঃ");
+                const isAnswerLead = para.startsWith("ড. রহমানঃ");
+                const isDateline =
+                  para.startsWith("(") && para.endsWith(")");
+
+                if (isQuestion) {
+                  const questionBody = para.slice("সম্পাদকঃ".length).trim();
+                  renderedPara = (
+                    <p
+                      style={{ color: palette.headingColor }}
+                      className="font-serif-bn font-bold border-l-[3px] border-accent pl-3.5 mt-7 first:mt-0 mb-3 leading-[1.36]"
+                    >
+                      <span className="text-accent">সম্পাদকঃ</span>{" "}
+                      <span>{questionBody}</span>
+                    </p>
+                  );
+                } else if (isAnswerLead) {
+                  const answerBody = para.slice("ড. রহমানঃ".length).trim();
+                  renderedPara = (
+                    <p className="last:mb-0">
+                      <span className="font-serif-bn font-semibold text-botanical">
+                        ড. রহমানঃ
+                      </span>{" "}
+                      <span>{answerBody}</span>
+                    </p>
+                  );
+                } else if (isDateline) {
+                  renderedPara = (
+                    <p
+                      style={{ color: palette.mutedColor }}
+                      className="text-sm pt-2 mb-0 italic"
+                    >
+                      {para}
+                    </p>
+                  );
+                } else {
+                  renderedPara = <p className="last:mb-0">{para}</p>;
+                }
+              } else if (!article.isPoetry && para.includes("\n")) {
+                // প্রবন্ধের ভেতর উদ্ধৃত কবিতাংশের জন্য আলাদা নান্দনিক পদ্য-উদ্ধৃতি ব্লক
+                const lines = para.split("\n");
+                const lastLine = lines[lines.length - 1]?.trim() ?? "";
+                const hasCitation =
+                  lastLine.startsWith("(") && lastLine.endsWith(")");
+                const verseBody = hasCitation
+                  ? lines.slice(0, -1).join("\n")
+                  : para;
+
+                renderedPara = (
+                  <blockquote
+                    style={{
+                      backgroundColor: palette.pageBg,
+                      borderTopColor: palette.cardBorder,
+                      borderRightColor: palette.cardBorder,
+                      borderBottomColor: palette.cardBorder,
+                      color: palette.headingColor,
+                    }}
+                    className="my-6 rounded-2xl border border-l-[3.5px] border-l-accent px-5 sm:px-7 py-4 sm:py-5 transition-colors duration-200"
+                  >
+                    <p className="font-serif-bn whitespace-pre-line leading-[1.68] mb-0">
+                      {verseBody}
+                    </p>
+                    {hasCitation && (
+                      <footer
+                        style={{ color: palette.mutedColor }}
+                        className="mt-2.5 text-xs sm:text-sm font-sans-bn"
+                      >
+                        {lastLine}
+                      </footer>
+                    )}
+                  </blockquote>
+                );
+              } else if (!article.isPoetry && para.startsWith("“")) {
+                // প্রবন্ধে দীর্ঘ সাহিত্য-উদ্ধৃতি (যেমন বুদ্ধদেব বসুর উক্তি)
+                renderedPara = (
+                  <blockquote
+                    style={{
+                      backgroundColor: palette.pageBg,
+                      borderTopColor: palette.cardBorder,
+                      borderRightColor: palette.cardBorder,
+                      borderBottomColor: palette.cardBorder,
+                      color: palette.textColor,
+                    }}
+                    className="my-6 rounded-2xl border border-l-[3.5px] border-l-botanical px-5 sm:px-6 py-4 transition-colors duration-200"
+                  >
+                    <p className="mb-0 leading-[1.58]">{para}</p>
+                  </blockquote>
+                );
+              } else {
+                renderedPara = <p className="last:mb-0">{para}</p>;
+              }
+
+              return (
+                <div key={idx}>
+                  {renderedPara}
+                  {inlineAfter &&
+                    inlineAfter.map((img) => (
+                      <figure
+                        key={img.src}
+                        style={{
+                          backgroundColor: palette.pageBg,
+                          borderColor: palette.cardBorder,
+                        }}
+                        className={`my-7 p-2.5 sm:p-3 rounded-2xl border transition-colors duration-200 ${
+                          img.orientation === "portrait"
+                            ? "max-w-xs sm:max-w-[340px] mx-auto"
+                            : ""
+                        }`}
+                      >
+                        <div className="rounded-xl overflow-hidden bg-tint">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={img.src}
+                            alt={img.alt}
+                            loading="lazy"
+                            className="w-full h-auto block"
+                          />
+                        </div>
+                        <figcaption
+                          style={{ color: palette.mutedColor }}
+                          className="pt-2.5 px-1.5 text-xs sm:text-sm leading-snug flex items-start gap-2"
+                        >
+                          <Camera className="h-3.5 w-3.5 text-accent mt-0.5 shrink-0" />
+                          <span>{img.caption}</span>
+                        </figcaption>
+                      </figure>
+                    ))}
+                </div>
+              );
+            })}
 
             {article.sourceNote && (
               <p
@@ -387,7 +612,11 @@ export function ArticleReader({
             variant="bar"
             path={`/sahitya/${article.slug}`}
             title={article.title}
-            subtitle={`লেখক: ${article.author}`}
+            subtitle={
+              article.isInterview
+                ? article.author
+                : `লেখক: ${article.author}`
+            }
             ogImagePath={`/sahitya/${article.slug}/opengraph-image`}
             downloadName={`${article.slug}-card.png`}
             heading="লেখাটি ভালো লাগলে অন্যদের সঙ্গে শেয়ার করুন:"

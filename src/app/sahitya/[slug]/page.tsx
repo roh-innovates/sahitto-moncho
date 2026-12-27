@@ -19,7 +19,9 @@ export async function generateMetadata({
   if (!article) return { title: "লেখা পাওয়া যায়নি" };
   return {
     title: article.title,
-    description: `${article.excerpt} — লেখক: ${article.author}।`,
+    description: article.isInterview
+      ? `${article.excerpt} — ${article.author}।`
+      : `${article.excerpt} — লেখক: ${article.author}।`,
     alternates: {
       canonical: `/sahitya/${article.slug}`,
     },
