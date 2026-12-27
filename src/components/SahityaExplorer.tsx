@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Clock, PenLine, Search, User, X } from "lucide-react";
+import { ChevronDown, ChevronUp, Clock, PenLine, Search, User, X } from "lucide-react";
 import { writings, type WritingCategory } from "@/data/writings";
 import { toBengaliNumber } from "@/lib/bengali";
 
@@ -15,12 +15,15 @@ const CATEGORIES: ("সব" | WritingCategory)[] = [
   "বই আলোচনা",
 ];
 
+const INITIAL_VISIBLE_AUTHORS = 10;
+
 export function SahityaExplorer() {
   const [query, setQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<
     "সব" | WritingCategory
   >("সব");
   const [selectedAuthor, setSelectedAuthor] = useState<string>("সব");
+  const [showAllAuthors, setShowAllAuthors] = useState(false);
 
   const authors = useMemo(() => {
     const counts = new Map<string, number>();
@@ -29,6 +32,23 @@ export function SahityaExplorer() {
     }
     return Array.from(counts.entries());
   }, []);
+
+  const visibleAuthors = useMemo(() => {
+    if (showAllAuthors || authors.length <= INITIAL_VISIBLE_AUTHORS) {
+      return authors;
+    }
+    const base = authors.slice(0, INITIAL_VISIBLE_AUTHORS);
+    if (
+      selectedAuthor !== "সব" &&
+      !base.some(([name]) => name === selectedAuthor)
+    ) {
+      const found = authors.find(([name]) => name === selectedAuthor);
+      if (found) return [...base, found];
+    }
+    return base;
+  }, [authors, showAllAuthors, selectedAuthor]);
+
+  const hiddenAuthorCount = Math.max(0, authors.length - visibleAuthors.length);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -43,6 +63,7 @@ export function SahityaExplorer() {
       return (
         item.title.toLowerCase().includes(q) ||
         item.author.toLowerCase().includes(q) ||
+        item.authorNote.toLowerCase().includes(q) ||
         item.excerpt.toLowerCase().includes(q) ||
         item.category.toLowerCase().includes(q)
       );
@@ -116,7 +137,7 @@ export function SahityaExplorer() {
             >
               সব লেখক ({toBengaliNumber(writings.length)})
             </button>
-            {authors.map(([authorName, count]) => {
+            {visibleAuthors.map(([authorName, count]) => {
               const active = selectedAuthor === authorName;
               return (
                 <button
@@ -133,6 +154,25 @@ export function SahityaExplorer() {
                 </button>
               );
             })}
+            {authors.length > INITIAL_VISIBLE_AUTHORS && (
+              <button
+                type="button"
+                onClick={() => setShowAllAuthors((prev) => !prev)}
+                className="inline-flex items-center gap-1 text-xs font-semibold text-accent bg-tint/70 hover:bg-tint px-3 py-1 rounded-full transition-colors cursor-pointer"
+              >
+                {showAllAuthors ? (
+                  <>
+                    <span>কম দেখুন</span>
+                    <ChevronUp className="h-3.5 w-3.5" />
+                  </>
+                ) : (
+                  <>
+                    <span>আরও {toBengaliNumber(hiddenAuthorCount)} জন লেখক</span>
+                    <ChevronDown className="h-3.5 w-3.5" />
+                  </>
+                )}
+              </button>
+            )}
           </div>
         </div>
       </div>
